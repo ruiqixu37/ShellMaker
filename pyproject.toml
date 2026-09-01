@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shellmaker"
+version = "0.1.0"
+description = "Procedural generation of textured 3D building exteriors from floor plans and text prompts"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+
+# Dependencies are intentionally not declared here: the environment
+# (PyTorch + compiled TRELLIS.2 CUDA extensions) is managed by
+# setup_env.sh.  Install this package with `pip install -e . --no-deps`.
+
+[tool.setuptools.packages.find]
+where = ["src"]

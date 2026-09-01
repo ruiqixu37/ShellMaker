@@ -1,0 +1,76 @@
+# ── General ───────────────────────────────────────────────────
+# input: data/floor_plan/l_shaped/floor_plan_0.png
+output: results/example/output.json
+cell_size: 2.0
+threshold: 128
+invert: false
+style: "A bakery with wooden walls and clay roof"
+seed: 42
+height: 20.0
+exterior_wall_thickness: 0.1
+# debug_dir: "results/debug"   # uncomment to save intermediate debug artefacts
+render_video: true
+produced_only: true
+# shell_only: true
+# flat_color: true
+
+# ── Model / Generation ───────────────────────────────────────
+model:
+  backend: "trellis2"                    # "trellis" (text-to-3D) or "trellis2" (Gemini + image-to-3D)
+  model_path: "microsoft/TRELLIS-text-xlarge"        # trellis backend model
+  trellis2_model_path: "microsoft/TRELLIS.2-4B"      # trellis2 backend model
+  gemini_model: "gemini-2.5-flash-image"   # Gemini model for trellis2 image generation
+  mesh_simplify_faces: 1000000            # triangle cap for mesh.simplify()
+  # trellis2_pipeline_type: "512"         # TRELLIS.2 decode pipeline (512/1024/1024_cascade/1536_cascade);
+                                          # lower = less GPU memory. Unset = model default (1024_cascade)
+  use_pretrained: true
+  device: "cuda"
+  save_video: false
+  recycle_output_parts: false          
+
+# ── Textures ──────────────────────────────────────────────────
+textures:
+  # wall_texture_dir: "data/wall_textures/textures/pavement_03_4k.blend"  # leave unset to use CLIP selection
+  wall_texture_db_path: data/wall_textures/texture_db.pt
+  wall_textures_root: data/wall_textures/textures
+  roof_texture_db_path: data/roof_textures/texture_db.pt
+  roof_textures_root: data/roof_textures/textures
+  texture_coherence_enabled: true
+  texture_selection_mode: joint       # joint / independent
+  texture_pair_top_k_wall: 64         # CLIP shortlist size for walls
+  texture_pair_top_k_roof: 16         # CLIP shortlist size for roofs
+  texture_pair_top_m: 8               # sample from top-M joint pairs
+  texture_pair_temperature: 0.12      # softmax temperature for top-M sampling
+  texture_compat_db_path: data/textures/wall_roof_compat.pt
+  texture_taxonomy_path: configs/texture_taxonomy.yaml
+  wall_uv_scale: 1              # multiplier for wall texture tiling (higher = more repetitions)
+  wall_uv_auto_scale: true        # auto-adjust tiling based on FFT texture analysis
+
+# ── Roof ──────────────────────────────────────────────────────
+roof:
+  roof_mode: subdivided       # "whole" = one big roof per outline; "subdivided" = decompose + per-region roofs
+  roof_shape: conformal  # "bbox" = OBB rectangle + soffit fill; "conformal" = follow floor-plan outline
+  roof_type: hip         # flat / gable / hip / pyramid / half-hip (null = auto-select)
+  roof_pitch: 30.0
+  roof_overhang: auto   # "auto" = sampled per region from ~8% of bbox half-width (base clamped [0.3, 1.5] m, sampled in [base, 4*base])
+
+# ── Roof Ornaments ─────────────────────────────────────────────
+ornaments:
+  enable_roof_ornaments: true
+  roof_ornament_prompt_count: 2     # 2 or 3
+  roof_ornament_llm_model: gpt-4.1
+  roof_ornament_clip: true
+  roof_ornament_min_spacing: 2.0
+  roof_ornament_target_height: 2.5
+  door_entrance_prompt_llm: true
+  door_entrance_llm_model: gpt-4.1
+  window_prompt_llm: true
+  window_llm_model: gpt-4.1
+
+# ── Holodeck ──────────────────────────────────────────────────
+holodeck:
+  # holodeck_json: data/holodeck/fp2/fp2.json
+  # holodeck_glb: data/holodeck/fp2/fp2.glb
+  holodeck_roof: true    # Enable roof generation in Holodeck mode
+  output_glb: results/example/scene.glb
+  exterior_only: false   # In Holodeck mode, generate only the exterior shell (discard furniture and interior materials)

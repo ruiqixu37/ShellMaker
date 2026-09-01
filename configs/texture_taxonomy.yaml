@@ -1,0 +1,212 @@
+families:
+  brick:
+    match_any:
+      - brick
+      - bricks
+  stone:
+    match_any:
+      - stone
+      - rock
+      - quarry
+      - castle
+  slate:
+    match_any:
+      - slate
+      - slates
+  plaster:
+    match_any:
+      - plaster
+      - plastered
+  concrete:
+    match_any:
+      - concrete
+      - cement
+      - gravel
+  wood:
+    match_any:
+      - wood
+      - wooden
+      - plank
+      - planks
+      - timber
+  metal:
+    match_any:
+      - metal
+      - iron
+      - corrugated
+      - sheet
+      - rusty
+  clay_tile:
+    match_any:
+      - clay
+      - ceramic
+      - tile
+      - tiles
+      - roof_tiles
+  thatch:
+    match_any:
+      - thatch
+      - reed
+      - riet
+  bitumen:
+    match_any:
+      - bitumen
+
+suitability:
+  wall:
+    include_any:
+      - wall
+      - brick
+      - bricks
+      - stone
+      - rock
+      - plaster
+      - concrete
+      - wood
+      - plank
+      - metal
+      - iron
+      - castle
+      - quarry
+      - blocks
+    exclude_any:
+      - roof
+      - roofs
+      - tile
+      - tiles
+      - slate
+      - thatch
+      - reed
+      - riet
+      - bitumen
+    whitelist_any:
+      - wall
+  roof:
+    include_any:
+      - roof
+      - roofs
+      - tile
+      - tiles
+      - slate
+      - clay
+      - ceramic
+      - bitumen
+      - thatch
+      - reed
+      - riet
+      - corrugated
+      - metal
+      - iron
+      - sheet
+      - factory_wall
+    exclude_any:
+      - floor
+      - pavement
+      - crosswalk
+      - driveway
+      - garage
+      - shutter
+      - climb
+    whitelist_any:
+      - roof
+      - bitumen
+      - slate
+      - tile
+      - thatch
+      - reed
+      - riet
+      - factory_wall
+
+compatibility:
+  default: 0.55
+  unknown: 0.50
+  matrix:
+    brick:
+      clay_tile: 0.95
+      slate: 0.78
+      metal: 0.70
+      bitumen: 0.66
+      thatch: 0.60
+      stone: 0.80
+      wood: 0.65
+      concrete: 0.68
+      plaster: 0.72
+    stone:
+      slate: 0.95
+      clay_tile: 0.82
+      metal: 0.72
+      bitumen: 0.70
+      thatch: 0.66
+      stone: 0.88
+      wood: 0.64
+      plaster: 0.70
+      concrete: 0.74
+    plaster:
+      clay_tile: 0.88
+      slate: 0.80
+      metal: 0.74
+      bitumen: 0.78
+      thatch: 0.64
+      wood: 0.72
+      concrete: 0.76
+      stone: 0.72
+      plaster: 0.76
+    concrete:
+      metal: 0.90
+      bitumen: 0.86
+      slate: 0.72
+      clay_tile: 0.68
+      stone: 0.74
+      plaster: 0.76
+      wood: 0.62
+      thatch: 0.50
+      concrete: 0.82
+    wood:
+      thatch: 0.92
+      clay_tile: 0.80
+      slate: 0.70
+      metal: 0.64
+      bitumen: 0.58
+      wood: 0.84
+      plaster: 0.74
+      stone: 0.66
+      concrete: 0.62
+    metal:
+      metal: 0.94
+      bitumen: 0.80
+      slate: 0.70
+      clay_tile: 0.60
+      thatch: 0.42
+      concrete: 0.82
+      brick: 0.70
+      stone: 0.72
+      plaster: 0.70
+    clay_tile:
+      clay_tile: 0.92
+      slate: 0.74
+      metal: 0.62
+      bitumen: 0.56
+      thatch: 0.58
+      brick: 0.90
+      stone: 0.82
+      plaster: 0.84
+      wood: 0.78
+    thatch:
+      thatch: 0.95
+      wood: 0.90
+      clay_tile: 0.62
+      slate: 0.58
+      metal: 0.42
+      bitumen: 0.38
+      plaster: 0.62
+      stone: 0.52
+      brick: 0.58
+    bitumen:
+      bitumen: 0.92
+      metal: 0.84
+      slate: 0.68
+      clay_tile: 0.56
+      concrete: 0.86
+      plaster: 0.74
+      brick: 0.66
+      stone: 0.70

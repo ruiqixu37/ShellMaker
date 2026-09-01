@@ -1,0 +1,29 @@
+# NOTE: this file lists the pip-installable python dependencies for
+# reference only.  It does NOT install PyTorch or the compiled TRELLIS.2
+# CUDA extensions (flash-attn, nvdiffrast, nvdiffrec, CuMesh, FlexGEMM,
+# o-voxel).  Use `bash setup_env.sh` for a complete, validated
+# environment (see README.md → Installation).
+
+numpy
+scipy
+scikit-image
+shapely>=2.0
+ladybug-geometry-polyskel>=1.6
+trimesh>=4.0
+manifold3d
+pillow
+pyyaml
+matplotlib
+opencv-python-headless
+imageio
+imageio-ffmpeg
+tqdm
+easydict
+kornia
+timm
+transformers==4.57.3
+google-genai
+ftfy
+regex
+# OpenAI CLIP (texture selection):
+#   pip install git+https://github.com/openai/CLIP.git

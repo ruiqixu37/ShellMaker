@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# Example outputs
+examples/output_*.json
+
+# Test / tool caches
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local dev-assistant config (not part of the release)
+CLAUDE.md
+.claude/
+
+# Internal algorithm notes and test suite (not part of the release)
+docs/
+tests/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data, results and logs (not part of the repository)
+data/
+results/
+output/
+logs/
+
+# Local experiment scripts — only data-prep tools and the TRELLIS.2 demo are tracked
+scripts/*
+!scripts/build_texture_compat_db.py
+!scripts/extract_clip_features.py
+!scripts/compute_texture_scales.py
+!scripts/text_to_3d_demo.py
